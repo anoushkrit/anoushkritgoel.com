@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { getProjectBySlug, ALL_PROJECTS_DETAILS } from "@/data/resume";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft,
@@ -20,6 +21,11 @@ export function generateStaticParams() {
   return ALL_PROJECTS_DETAILS.map((project) => ({
     slug: project.slug,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const project = getProjectBySlug((await params).slug);
+  return project ? { title: project.title, description: `${project.subtitle}. ${project.organization}, ${project.dates}.` } : {};
 }
 
 export default async function ProjectDetailPage({
