@@ -185,7 +185,7 @@ export function ProjectCard({
           </div>
         </div>
 
-        <div className="text-xs sm:text-sm flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground/90 dark:prose-invert">
+        <div className="line-clamp-5 text-xs sm:text-sm prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground/90 dark:prose-invert">
           <Markdown>{description}</Markdown>
         </div>
 
