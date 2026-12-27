@@ -9,6 +9,13 @@ Personal academic portfolio at anoushkritgoel.com, aimed at PhD applications: Ne
 - **GitHub:** the personal account `anoushkrit`, committing as `anoushkrit <anoushkritgoel@gmail.com>` (set in this repo's local git config). Never use the work GitHub account or identity here.
 - **Claude:** work in this repo with the Claude account `anoushkrit@attentive.ai`. This applies to Claude only, not to git or GitHub. If the session is on another account, tell the user; don't switch accounts yourself.
 
+## Secrets
+
+This repo has its own dotenvx files. The Cloudflare credential is `CLOUDFLARE_API_TOKEN` in the repo's `.env`, not in `~/Github/.env`. Deploy only with `pnpm run deploy`: Next.js and OpenNext copy `.env` values into the Worker bundle, and `scripts/deploy.sh` prevents that.
+
+- **`.env` may be committed and pushed**, but only while every value in it is encrypted. It is git-ignored, so add it with `git add -f .env`, after checking it holds no plaintext value. The repository is public.
+- **Never commit or push `.env.keys`**, the private key that decrypts `.env`. Never read, print or copy it either.
+
 ## Commands
 
 ```bash
