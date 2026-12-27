@@ -86,7 +86,7 @@ export default function Page() {
                   </Link>
                   <span>, (1)</span>
                   <Link
-                    href="https://2025.biomedicalimaging.org/"
+                    href="https://biomedicalimaging.org/2025/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:underline hover:text-rose-300 font-bold inline-flex items-center gap-0.5"

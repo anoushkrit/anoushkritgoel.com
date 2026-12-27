@@ -49,7 +49,7 @@ export default function ProjectsSection() {
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-500/20 bg-rose-500/10 text-rose-300 text-xs font-semibold">
                 <span>(1)</span>
                 <Link
-                  href="https://2025.biomedicalimaging.org/"
+                  href="https://biomedicalimaging.org/2025/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:underline hover:text-rose-200 inline-flex items-center gap-1"
