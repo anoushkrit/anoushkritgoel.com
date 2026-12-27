@@ -76,7 +76,7 @@ Links between them are by string:
 
 ### Homepage placeholders
 
-In `home.ts`, strings in `[brackets]` are for the owner to fill in, and `media` / `photos` entries show as placeholder captions unless they start with `/` (an image under `public/`). Don't invent content for them. Figures in `public/projects/` come from the `anoushkrit/all-projects` repo, with captions following its READMEs. Publication details follow the published versions (DOI).
+In `home.ts`, strings in `[brackets]` are for the owner to fill in, and `media` / `photos` entries are captions until replaced by a path starting with `/` (an image under `public/`). Neither is shown: a facet whose statement is in brackets is hidden. Don't invent content for them. Figures in `public/projects/` come from the `anoushkrit/all-projects` repo, with captions following its READMEs. Publication details follow the published versions (DOI).
 
 ### Project material
 

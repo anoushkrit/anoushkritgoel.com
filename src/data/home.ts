@@ -1,7 +1,8 @@
 // Content for the one-page homepage. Facts match src/data/resume.tsx and the published versions (DOI).
 // Text in [brackets] is a placeholder for the owner to fill in.
 // Photos: in `media` and `photos`, replace a caption with an image path such as
-// "/photos/iit-mandi/lab.jpg" (file in public/photos/...). Captions show as placeholders.
+// "/photos/iit-mandi/lab.jpg" (file in public/photos/...). Unfilled captions, and facets whose
+// statement is still in [brackets], are not shown.
 // Figures in public/projects/ come from github.com/anoushkrit/all-projects; captions follow its READMEs.
 
 export type Figure = { src: string; caption: string };

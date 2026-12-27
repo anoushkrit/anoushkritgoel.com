@@ -19,13 +19,14 @@ const PAPER_FILTERS = [
   { key: "Co", label: "Co-author" },
 ] as const;
 
-// A photo slot: an entry starting with "/" is an image under public/, anything else is a placeholder caption.
-function Photo({ item, label = "" }: { item: string; label?: string }) {
-  if (item.startsWith("/")) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={item} alt="" loading="lazy" className="op-ph op-ph-img" />;
-  }
-  return <div className="op-ph">[{label}{item}]</div>;
+// Entries in [brackets], and photos not starting with "/", are still to be filled in (see data/home.ts), so are not shown.
+const SHOWN_FACETS = FACETS.filter((f) => !f.statement.startsWith("["));
+const images = (items: string[]) => items.filter((i) => i.startsWith("/"));
+
+// A photo under public/.
+function Photo({ item }: { item: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={item} alt="" loading="lazy" className="op-ph op-ph-img" />;
 }
 
 function Authors({ authors, me }: { authors: string[]; me: number }) {
@@ -60,15 +61,15 @@ function reveal(card: HTMLElement) {
 }
 
 export function OnePage() {
-  const [facetId, setFacetId] = useState(FACETS[0].id);
+  const [facetId, setFacetId] = useState(SHOWN_FACETS[0].id);
   const [paperId, setPaperId] = useState(PAPERS[0].id);
   const [paperFilter, setPaperFilter] = useState<(typeof PAPER_FILTERS)[number]["key"]>("All");
   const [projectId, setProjectId] = useState(PROJECTS[0].id);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["key"]>("All");
   const [roleId, setRoleId] = useState("iitmandi");
 
-  const fi = Math.max(0, FACETS.findIndex((f) => f.id === facetId));
-  const facet = FACETS[fi];
+  const fi = Math.max(0, SHOWN_FACETS.findIndex((f) => f.id === facetId));
+  const facet = SHOWN_FACETS[fi];
   const paper = PAPERS.find((p) => p.id === paperId) ?? PAPERS[0];
   const visiblePapers = PAPERS.filter((p) => paperFilter === "All" || (paperFilter === "First") === (p.me === 0));
   const project = PROJECTS.find((p) => p.id === projectId) ?? PROJECTS[0];
@@ -102,7 +103,7 @@ export function OnePage() {
               <span className="op-is">.</span>
             </h1>
             <div role="group" aria-label="Facets" className="op-tabs">
-              {FACETS.map((f) => (
+              {SHOWN_FACETS.map((f) => (
                 <button key={f.id} type="button" className="op-tab" aria-pressed={f.id === facet.id} onClick={() => setFacetId(f.id)}>
                   {f.label}
                 </button>
@@ -113,7 +114,7 @@ export function OnePage() {
           <div className="op-facet" aria-live="polite">
             <div className="op-facet-dark">
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                <span className="op-kicker">0{fi + 1} / 0{FACETS.length} · {facet.label}</span>
+                <span className="op-kicker">0{fi + 1} / 0{SHOWN_FACETS.length} · {facet.label}</span>
                 <p className="op-statement">{facet.statement}</p>
               </div>
               <div className="op-stats">
@@ -123,9 +124,11 @@ export function OnePage() {
               </div>
             </div>
             <div className="op-facet-light">
-              <div className="op-photos">
-                {facet.media.map((m, i) => <Photo key={i} item={m} />)}
-              </div>
+              {images(facet.media).length > 0 && (
+                <div className="op-photos">
+                  {images(facet.media).map((m) => <Photo key={m} item={m} />)}
+                </div>
+              )}
               <ul className="op-list">
                 {facet.points.map((p) => <li key={p}>{p}</li>)}
               </ul>
@@ -265,9 +268,11 @@ export function OnePage() {
                 <h3>{role.org}</h3>
                 <span className="op-role">{role.role}</span>
               </div>
-              <div className="op-gallery">
-                {role.photos.map((ph, i) => <Photo key={i} item={ph} label="Photo: " />)}
-              </div>
+              {images(role.photos).length > 0 && (
+                <div className="op-gallery">
+                  {images(role.photos).map((ph) => <Photo key={ph} item={ph} />)}
+                </div>
+              )}
               <p className="op-desc">{role.summary}</p>
               <ul className="op-bullets">
                 {role.bullets.map((b) => <li key={b}>{b}</li>)}
