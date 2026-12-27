@@ -13,6 +13,9 @@ interface LogoImageProps {
   className?: string;
 }
 
+// Google's favicon service has only a blank globe for these.
+const NO_FAVICON = ["iitmandi.ac.in", "tensr.ai", "iitm.ac.in", "iitk.ac.in"];
+
 export function LogoImage({
   src,
   alt,
@@ -43,7 +46,7 @@ export function LogoImage({
   const finalSrc =
     src || (resolvedDomain ? `https://www.google.com/s2/favicons?sz=128&domain=${resolvedDomain}` : "");
 
-  if (!finalSrc || imageError) {
+  if (!finalSrc || imageError || NO_FAVICON.some((d) => finalSrc.endsWith(`domain=${d}`))) {
     const IconComponent =
       type === "education" ? GraduationCap : type === "award" ? Award : Building2;
     return (

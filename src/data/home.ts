@@ -1,7 +1,8 @@
 // Content for the one-page homepage. Facts match src/data/resume.tsx and the published versions (DOI).
 // Text in [brackets] is a placeholder for the owner to fill in.
 // Photos: in `media` and `photos`, replace a caption with an image path such as
-// "/photos/iit-mandi/lab.jpg" (file in public/photos/...). Captions show as placeholders.
+// "/photos/iit-mandi/lab.jpg" (file in public/photos/...). Unfilled captions, and facets whose
+// statement is still in [brackets], are not shown.
 // Figures in public/projects/ come from github.com/anoushkrit/all-projects; captions follow its READMEs.
 
 export type Figure = { src: string; caption: string };
@@ -83,7 +84,7 @@ export const FACETS: Facet[] = [
     points: ["Built the hardware, signal pipeline and beat annotation models", "Released pyCardiograms, an open signal library", "Learned to ship with a small team and a short runway"] },
   { id: "datascientist", label: "Data Scientist", noun: "data scientist", cta: "See industry experience", href: "#experience",
     statement: "Six years shipping models in industry, from mobile ultrasound triage to MLOps for Reliance Jio.",
-    stats: [{ value: "4", label: "companies" }, { value: "Lead", label: "Cortex AI team, StatusNeo" }, { value: "Now", label: "Research Engineer, Attentive.AI" }],
+    stats: [{ value: "4", label: "companies" }, { value: "Lead", label: "Cortex AI team, StatusNeo" }, { value: "Now", label: "Research Engineer 2, Attentive.AI" }],
     media: ["Attentive.AI", "StatusNeo", "Gamezop"],
     points: ["Vector AI and plan OCR on engineering drawings", "Framework-agnostic model library on ONNX and Protobuf", "Clickstream MDPs for deposit prediction", "On-device breast ultrasound classification"] },
   { id: "artist", label: "Artist", noun: "artist, at times", cta: "See the gallery", href: "",
@@ -142,7 +143,7 @@ export const PROJECTS: Project[] = [
   { id: "slicertracto", slug: "slicer-tracto", title: "SlicerTracto", org: "IIT Mandi", when: "2024 – now", kind: "Software",
     blurb: "3D Slicer extension for tractography.",
     desc: "An open-source 3D Slicer extension that brings reconstruction, tracking, segmentation and visualisation of white matter tracts into one desktop tool for clinicians.",
-    points: ["Runs inside 3D Slicer with DIPY and Scilpy backends", "Optional GPU offloading"], links: [],
+    points: ["Runs inside 3D Slicer with DIPY and Scilpy backends", "Optional GPU offloading"], links: [["Code", "https://github.com/anoushkrit/SlicerTracto"]],
     figure: { src: "/projects/slicertracto-quickbundles.webp", caption: "SlicerTracto in 3D Slicer: QuickBundles clustering of a tractogram." } },
   { id: "sculpt3d", slug: "sculpt3d", title: "Sculpt3D", org: "IIT Mandi", when: "2025", kind: "Software",
     blurb: "Text and sketch to 3D point clouds, with region edits.",

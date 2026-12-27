@@ -149,7 +149,7 @@ export const DATA = {
       bullets: [
         "Designed foundational models for 3D streamlines using PointGPT style architectures with novel tokenization, dual-masking pretraining, and multi-embedding representation learning for WM tract segmentation.",
         "Built and deployed SlicerTracto, an open-source 3D Slicer extension for brain MRI tractography (reconstruction, tracking, segmentation, visualization); deployed at PGI Chandigarh Hospital.",
-        "Published 5 papers at ICPR'24 (TractoEmbed, TractRL-former), ISBI'25 (TractoGPT), and ISBI'26 (TrackletGPT, TractRLFusion), outperforming Harvard Medical School (TractCloud) and SCIL Canada (FIESTA).",
+        "Published 5 papers at ICPR'24 (TractoEmbed, Tract-RLFormer), ISBI'25 (TractoGPT), and ISBI'26 (TrackletGPT, TractRLFusion), outperforming Harvard Medical School (TractCloud) and SCIL Canada (FIESTA).",
       ],
     },
     {
@@ -377,7 +377,7 @@ export const DATA = {
         },
         {
           type: "GitHub",
-          href: "https://github.com/anoushkrit/all-projects",
+          href: "https://github.com/anoushkrit/TractoGPT",
           icon: <Icons.github className="h-4 w-4" />,
         },
         {
@@ -511,7 +511,7 @@ export const DATA = {
         },
         {
           type: "GitHub",
-          href: "https://github.com/anoushkrit/all-projects",
+          href: "https://github.com/anoushkrit/SlicerTracto",
           icon: <Icons.github className="h-4 w-4" />,
         },
       ],
@@ -744,7 +744,7 @@ export const ALL_PROJECTS_DETAILS: readonly ProjectDetail[] = [
     category: "Software & Tool",
     organization: "IIT Mandi",
     orgSlug: "iit-mandi",
-    githubUrl: "https://github.com/anoushkrit/all-projects",
+    githubUrl: "https://github.com/anoushkrit/SlicerTracto",
     dates: "Dec 2024 - Present",
     technologies: ["3D Slicer Extension", "DIPY", "Scilpy", "PyTorch", "Python", "Qt GUI"],
     image: "/projects/slicertracto-quickbundles.webp",
@@ -752,7 +752,7 @@ export const ALL_PROJECTS_DETAILS: readonly ProjectDetail[] = [
     shortDescription:
       "Open-source 3D Slicer desktop extension enabling Neuro-Radiologists to visualize, track, and segment white matter tracts from Diffusion MRI scans in a standalone GUI app with optional on-prem/cloud GPU compute offloading. Deployed at PGI Chandigarh.",
     fullDescription:
-      "SlicerTracto is the culmination of research at IIT Mandi's MANAS Lab into a production-ready open-source 3D Slicer extension. Designed for neuro-radiologists and neurosurgeons, SlicerTracto integrates novel AI foundational models (TractoEmbed, TractoGPT, and TractRL-former) into the familiar 3D Slicer medical software suite. The tool enables clinicians to load Diffusion MRI (dMRI) scans, run fiber tracking algorithms, visualize 3D white matter bundles in real time, and execute accurate anatomical tract segmentation. SlicerTracto supports local execution on consumer workstations as well as background GPU server offloading.",
+      "SlicerTracto is the culmination of research at IIT Mandi's MANAS Lab into a production-ready open-source 3D Slicer extension. Designed for neuro-radiologists and neurosurgeons, SlicerTracto integrates novel AI foundational models (TractoEmbed, TractoGPT, and Tract-RLFormer) into the familiar 3D Slicer medical software suite. The tool enables clinicians to load Diffusion MRI (dMRI) scans, run fiber tracking algorithms, visualize 3D white matter bundles in real time, and execute accurate anatomical tract segmentation. SlicerTracto supports local execution on consumer workstations as well as background GPU server offloading.",
     highlights: [
       "Cross-platform desktop extension running natively on Windows, macOS, and Linux within 3D Slicer.",
       "Deployed and field-tested in clinical settings at PGI Chandigarh Hospital for neurosurgical planning.",
@@ -910,7 +910,7 @@ export const ALL_PROJECTS_DETAILS: readonly ProjectDetail[] = [
     category: "Paper",
     organization: "IIT Mandi",
     orgSlug: "iit-mandi",
-    githubUrl: "https://github.com/anoushkrit/all-projects",
+    githubUrl: "https://github.com/anoushkrit/TractoGPT",
     paperUrl: "https://doi.org/10.1109/ISBI60581.2025.10981049",
     arxivUrl: "https://arxiv.org/abs/2501.15464",
     dates: "ISBI 2025",

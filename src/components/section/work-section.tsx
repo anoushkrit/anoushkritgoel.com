@@ -29,7 +29,7 @@ export default function WorkSection() {
                       <ArrowUpRight className="size-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
                     </h3>
                     {isCurrent && (
-                      <Badge className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold py-0.5 px-2">
+                      <Badge className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-semibold py-0.5 px-2">
                         Current Role
                       </Badge>
                     )}

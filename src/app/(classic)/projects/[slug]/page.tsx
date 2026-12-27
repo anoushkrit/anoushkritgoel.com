@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { getProjectBySlug, ALL_PROJECTS_DETAILS } from "@/data/resume";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft,
@@ -20,6 +21,11 @@ export function generateStaticParams() {
   return ALL_PROJECTS_DETAILS.map((project) => ({
     slug: project.slug,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const project = getProjectBySlug((await params).slug);
+  return project ? { title: project.title, description: `${project.subtitle}. ${project.organization}, ${project.dates}.` } : {};
 }
 
 export default async function ProjectDetailPage({
@@ -147,7 +153,7 @@ export default async function ProjectDetailPage({
           {/* Results Highlight Box */}
           {project.results && (
             <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 flex flex-col gap-1 text-xs sm:text-sm">
-              <span className="font-bold uppercase tracking-wider text-[10px] text-emerald-400 font-mono">
+              <span className="font-bold uppercase tracking-wider text-xs text-emerald-400 font-mono">
                 Key Result & Impact Benchmark
               </span>
               <p className="font-semibold leading-relaxed">{project.results}</p>

@@ -44,6 +44,9 @@ export async function generateMetadata({
     image,
   } = post;
 
+  // Post images can be full URLs or paths under public/.
+  const imageUrl = image && new URL(image, DATA.url).toString();
+
   return {
     title,
     description,
@@ -56,7 +59,7 @@ export async function generateMetadata({
       ...(image && {
         images: [
           {
-            url: `${DATA.url}${image}`,
+            url: imageUrl!,
           },
         ],
       }),
@@ -66,7 +69,7 @@ export async function generateMetadata({
       title,
       description,
       ...(image && {
-        images: [`${DATA.url}${image}`],
+        images: [imageUrl!],
       }),
     },
   };

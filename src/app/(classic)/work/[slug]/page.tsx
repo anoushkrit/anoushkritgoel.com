@@ -1,5 +1,6 @@
 import { getWorkBySlug, getProjectsByWorkSlug, DATA } from "@/data/resume";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { LogoImage } from "@/components/ui/logo-image";
 import { ProjectCard } from "@/components/project-card";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +12,13 @@ export function generateStaticParams() {
   return DATA.work.map((work) => ({
     slug: work.slug,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const work = getWorkBySlug((await params).slug);
+  return work
+    ? { title: `${work.title} at ${work.company}`, description: `${work.description}. ${work.start} to ${work.end}.` }
+    : {};
 }
 
 export default async function WorkDetailPage({

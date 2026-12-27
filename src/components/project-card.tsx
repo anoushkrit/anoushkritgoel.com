@@ -129,8 +129,8 @@ export function ProjectCard({
       )}
 
       <div className="p-5 sm:p-6 flex flex-col gap-3 flex-1">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex flex-col gap-1 flex-1 min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex flex-col gap-1 flex-1 min-w-[11rem]">
             <div className="flex items-center gap-2 flex-wrap">
               <Link href={href || "#"} className="hover:underline">
                 <h3 className="font-bold text-base sm:text-lg leading-snug text-foreground group-hover:text-rose-400 transition-colors flex items-center gap-1">
@@ -139,7 +139,7 @@ export function ProjectCard({
                 </h3>
               </Link>
               {isRankA && (
-                <Badge className="bg-amber-500/10 text-amber-500 border border-amber-500/30 text-[10px] font-semibold py-0 px-2">
+                <Badge className="bg-amber-500/10 text-amber-500 border border-amber-500/30 text-xs font-semibold py-0 px-2">
                   Rank A
                 </Badge>
               )}
@@ -159,7 +159,7 @@ export function ProjectCard({
                     onClick={(e) => e.stopPropagation()}
                   >
                     <Badge
-                      className="flex items-center gap-1 text-[10px] font-semibold bg-secondary text-secondary-foreground hover:bg-muted py-0.5 px-2 rounded-md border border-border/60"
+                      className="flex items-center gap-1 text-xs font-semibold bg-secondary text-secondary-foreground hover:bg-muted py-0.5 px-2 rounded-md border border-border/60"
                     >
                       {linkItem.icon}
                       {linkItem.type}
@@ -179,22 +179,22 @@ export function ProjectCard({
                 className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors flex items-center gap-1 font-mono text-xs border border-border/60"
               >
                 <CodeXml className="size-4 text-rose-400" />
-                <span className="text-[10px] font-semibold text-muted-foreground">BibTeX</span>
+                <span className="text-xs font-semibold text-muted-foreground">BibTeX</span>
               </button>
             )}
           </div>
         </div>
 
-        <div className="text-xs sm:text-sm flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground/90 dark:prose-invert">
+        <div className="line-clamp-5 text-xs sm:text-sm prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground/90 dark:prose-invert">
           <Markdown>{description}</Markdown>
         </div>
 
         {/* BibTeX Expandable Drawer */}
         {showBibtex && (
-          <div className="relative mt-2 p-3 bg-muted/60 dark:bg-muted/30 border border-border/80 rounded-xl font-mono text-[11px] text-muted-foreground overflow-x-auto">
+          <div className="relative mt-2 p-3 bg-muted/60 dark:bg-muted/30 border border-border/80 rounded-xl font-mono text-xs text-muted-foreground overflow-x-auto">
             <button
               onClick={handleCopyBibtex}
-              className="absolute top-2 right-2 p-1 rounded-md bg-background border border-border hover:bg-muted text-foreground flex items-center gap-1 text-[10px]"
+              className="absolute top-2 right-2 p-1 rounded-md bg-background border border-border hover:bg-muted text-foreground flex items-center gap-1 text-xs"
             >
               {copied ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
               {copied ? "Copied" : "Copy"}
@@ -208,7 +208,7 @@ export function ProjectCard({
             {tags.map((tag) => (
               <Badge
                 key={tag}
-                className="text-[10px] font-medium border border-border/60 h-5 w-fit px-2 bg-muted/40 text-muted-foreground"
+                className="text-xs font-medium border border-border/60 h-5 w-fit px-2 bg-muted/40 text-muted-foreground"
                 variant="outline"
               >
                 {tag}

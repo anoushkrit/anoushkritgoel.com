@@ -1,3 +1,4 @@
+import { allPosts } from "content-collections";
 import { DATA, ALL_PROJECTS_DETAILS } from "@/data/resume";
 import type { MetadataRoute } from "next";
 
@@ -45,5 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...workRoutes, ...projectRoutes];
+  const postRoutes: MetadataRoute.Sitemap = allPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post._meta.path}`,
+    lastModified: new Date(post.updatedAt ?? post.publishedAt),
+    changeFrequency: "yearly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...workRoutes, ...projectRoutes, ...postRoutes];
 }

@@ -67,13 +67,13 @@ export default function Page() {
             {/* Publications Card with Direct Conference Source Links */}
             <BlurFade delay={BLUR_FADE_DELAY * 2}>
               <div className="p-3.5 rounded-xl border border-border/70 bg-card/60 backdrop-blur-xl flex flex-col gap-1 shadow-xs hover:border-rose-500/30 hover:shadow-[0_0_20px_-5px_rgba(225,29,72,0.12)] transition-all duration-300">
-                <span className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground">
+                <span className="text-xs uppercase font-mono tracking-wider text-muted-foreground">
                   Publications
                 </span>
                 <span className="text-sm sm:text-base font-bold text-foreground">
                   5 Papers
                 </span>
-                <div className="text-[10px] font-semibold text-rose-400/90 flex flex-wrap items-center gap-1">
+                <div className="text-xs font-semibold text-rose-400/90 flex flex-wrap items-center gap-1">
                   <span>(2)</span>
                   <Link
                     href="https://icpr2024.org/"
@@ -86,7 +86,7 @@ export default function Page() {
                   </Link>
                   <span>, (1)</span>
                   <Link
-                    href="https://2025.biomedicalimaging.org/"
+                    href="https://biomedicalimaging.org/2025/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:underline hover:text-rose-300 font-bold inline-flex items-center gap-0.5"
@@ -111,13 +111,13 @@ export default function Page() {
             {/* Experience Card */}
             <BlurFade delay={BLUR_FADE_DELAY * 2.1}>
               <div className="p-3.5 rounded-xl border border-border/70 bg-card/60 backdrop-blur-xl flex flex-col gap-0.5 shadow-xs hover:border-rose-500/30 hover:shadow-[0_0_20px_-5px_rgba(225,29,72,0.12)] transition-all duration-300">
-                <span className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground">
+                <span className="text-xs uppercase font-mono tracking-wider text-muted-foreground">
                   Experience
                 </span>
                 <span className="text-sm sm:text-base font-bold text-foreground">
                   7+ Years
                 </span>
-                <span className="text-[10px] font-semibold text-rose-400/90">
+                <span className="text-xs font-semibold text-rose-400/90">
                   AI & Startups
                 </span>
               </div>
@@ -126,13 +126,13 @@ export default function Page() {
             {/* Core Focus Card */}
             <BlurFade delay={BLUR_FADE_DELAY * 2.2}>
               <div className="p-3.5 rounded-xl border border-border/70 bg-card/60 backdrop-blur-xl flex flex-col gap-0.5 shadow-xs hover:border-rose-500/30 hover:shadow-[0_0_20px_-5px_rgba(225,29,72,0.12)] transition-all duration-300">
-                <span className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground">
+                <span className="text-xs uppercase font-mono tracking-wider text-muted-foreground">
                   Core Focus
                 </span>
                 <span className="text-sm sm:text-base font-bold text-foreground">
                   3D Spatial AI
                 </span>
-                <span className="text-[10px] font-semibold text-rose-400/90">
+                <span className="text-xs font-semibold text-rose-400/90">
                   Neuro & Medical AI
                 </span>
               </div>

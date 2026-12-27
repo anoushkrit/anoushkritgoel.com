@@ -95,20 +95,6 @@ test.describe("homepage", () => {
       }
     }
   });
-
-  test("reports unfilled [placeholders]", async ({ page }, info) => {
-    await page.goto("/", { waitUntil: "networkidle" });
-    const found: string[] = [];
-    for (const tab of await page.locator(".op-tab").all()) {
-      await tab.click();
-      found.push(...(await page.locator(".op-facet").innerText()).match(/\[[^\]]+\]/g) ?? []);
-    }
-    // A warning, not a failure: these are the owner's to write.
-    if (found.length) {
-      info.annotations.push({ type: "warning", description: `${found.length} placeholders visible` });
-      console.warn(`[${info.project.name}] visible placeholders: ${[...new Set(found)].join(" ")}`);
-    }
-  });
 });
 
 test.describe("served files", () => {
@@ -183,5 +169,35 @@ test.describe("ask about my work", () => {
     const foreign = await request.post("/api/ask", { headers: { origin: "https://example.com" }, data: { question: "TractoEmbed" } });
     expect(foreign.status()).toBe(403);
     expect((await request.post("/api/ask", { headers: { origin }, data: { question: "" } })).status()).toBe(400);
+  });
+});
+
+test.describe("phone readability", () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "mobile", "phone only"));
+
+  test("no text is under 12px, nothing is a placeholder and every page has its own title", async ({ page, request }) => {
+    test.setTimeout(180_000);
+    const titles = new Map<string, string>();
+    for (const path of await sitemapPaths(request)) {
+      await page.goto(path);
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("body *")]
+          .filter((e) => e.offsetParent && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim().length > 1))
+          .filter((e) => parseFloat(getComputedStyle(e).fontSize) < 12)
+          .map((e) => e.textContent!.trim().slice(0, 30)),
+      );
+      expect.soft(small, path).toEqual([]);
+      const title = await page.title();
+      expect.soft(titles.get(title), `${path} shares its title`).toBeUndefined();
+      titles.set(title, path);
+    }
+    await page.goto("/");
+    expect(await page.locator(".op").innerText()).not.toMatch(/\[[^\]]+\]/);
+  });
+
+  test("tapping a card brings its details into view", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.locator("#research button.op-card", { hasText: "TractoEmbed" }).click();
+    await expect(page.locator("#research .op-pane h3")).toBeInViewport();
   });
 });
