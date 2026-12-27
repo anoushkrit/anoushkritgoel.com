@@ -23,7 +23,7 @@ Built with Next.js 16 (App Router), React 19 and Tailwind CSS 4, and deployed to
 You need Node 22 and [pnpm](https://pnpm.io).
 
 ```bash
-git clone https://github.com/anoushkrit/anoushkritgoel.com
+git clone --recurse-submodules https://github.com/anoushkrit/anoushkritgoel.com
 cd anoushkritgoel.com
 pnpm install
 pnpm dev
@@ -54,6 +54,8 @@ The site runs at http://localhost:3000.
 | Summaries for LLM crawlers | `public/llms.txt`, `public/llms-full.txt` |
 
 The same fact can appear in more than one of these, so update each of them together.
+
+Source material for projects (write-ups and figures) is in [all-projects](https://github.com/anoushkrit/all-projects), included as a submodule in `all-projects/`.
 
 ## Credits and licence
 

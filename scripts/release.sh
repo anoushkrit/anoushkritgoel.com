@@ -27,6 +27,8 @@ echo "== 3/4 deploy"
 pnpm run deploy
 
 echo "== 4/4 live site"
+# A new version takes a minute or two to reach every location; testing at once gives false failures.
+sleep 90
 BASE_URL=https://anoushkritgoel.com pnpm test:e2e
 node .claude/skills/deploy-website/screenshot.mjs https://anoushkritgoel.com test-results/shots
 echo "Released. Look at the screenshots in test-results/shots/."
