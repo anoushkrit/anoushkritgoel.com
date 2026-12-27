@@ -52,6 +52,13 @@ function Shot({ figure }: { figure?: Figure }) {
   );
 }
 
+// On phones the pane sits below its list, so bring it into view after a card is tapped.
+function reveal(card: HTMLElement) {
+  if (!window.matchMedia("(max-width: 720px)").matches) return;
+  const pane = card.closest(".op-split")?.querySelector(".op-pane");
+  requestAnimationFrame(() => pane?.scrollIntoView({ behavior: "smooth", block: "start" }));
+}
+
 export function OnePage() {
   const [facetId, setFacetId] = useState(FACETS[0].id);
   const [paperId, setPaperId] = useState(PAPERS[0].id);
@@ -151,7 +158,7 @@ export function OnePage() {
               </div>
               <div className="op-cards">
                 {visiblePapers.map((c) => (
-                  <button key={c.id} type="button" className="op-card" aria-pressed={c.id === paper.id} onClick={() => setPaperId(c.id)}>
+                  <button key={c.id} type="button" className="op-card" aria-pressed={c.id === paper.id} onClick={(e) => { setPaperId(c.id); reveal(e.currentTarget); }}>
                     <span className="op-card-top"><span className="op-card-title">{c.short}</span><span className="op-card-when">{c.venue}</span></span>
                     <span className="op-card-sub">{c.blurb}</span>
                     <span className="op-card-foot"><i aria-hidden="true" />{c.org}<em>{c.me === 0 ? "First author" : "Co-author"}</em></span>
@@ -199,7 +206,7 @@ export function OnePage() {
               </div>
               <div className="op-cards">
                 {visible.map((c) => (
-                  <button key={c.id} type="button" className="op-card" aria-pressed={c.id === project.id} onClick={() => setProjectId(c.id)}>
+                  <button key={c.id} type="button" className="op-card" aria-pressed={c.id === project.id} onClick={(e) => { setProjectId(c.id); reveal(e.currentTarget); }}>
                     <span className="op-card-top"><span className="op-card-title">{c.title}</span><span className="op-card-when">{c.when}</span></span>
                     <span className="op-card-sub">{c.blurb}</span>
                     <span className="op-card-foot"><i aria-hidden="true" />{c.org}<em>{c.kind}</em></span>
@@ -243,7 +250,7 @@ export function OnePage() {
             <aside aria-label="Roles" className="op-aside">
               <div className="op-cards">
                 {ROLES.map((r) => (
-                  <button key={r.id} type="button" className="op-card" aria-pressed={r.id === role.id} onClick={() => setRoleId(r.id)}>
+                  <button key={r.id} type="button" className="op-card" aria-pressed={r.id === role.id} onClick={(e) => { setRoleId(r.id); reveal(e.currentTarget); }}>
                     <span className="op-card-top"><span className="op-card-title">{r.org}</span><span className="op-card-when">{r.when}</span></span>
                     <span style={{ fontSize: 13.5 }}>{r.role}</span>
                     <span className="op-card-sub">{r.focus}</span>
