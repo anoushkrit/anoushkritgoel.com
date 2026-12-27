@@ -47,6 +47,12 @@ pnpm run release    # every check, deploy, then live checks
 
 `worker.js` is the Worker entry: it serves the visit counter (`/api/visit`, `/api/visits.svg`, a Durable Object) and passes everything else to OpenNext. The counter does not exist under `next dev` or `next start`.
 
+### Ask about my work (`/ask`)
+
+`src/lib/ask-index.ts` builds passages at build time from `home.ts`, `resume.tsx` and the `all-projects/` write-ups (the build fails if the submodule is missing), served as `/ask-index.json`. `src/lib/search.mjs` ranks them in the browser. `ask.js` (`POST /api/ask`) ranks again and has Workers AI write a short answer, capped per visitor and per day by a Durable Object. Blog posts are not indexed: they are still template samples.
+
+Only public material goes into the index. `pnpm preview` leaves out the AI binding, so answers need a deploy, or `wrangler dev` with a Cloudflare token. After changing the prompt or model, ask it for something off-topic and for something the sources don't cover.
+
 ### Two page families
 
 - `/` is a single client component, `src/components/home/one-page.tsx`: facet tabs, and list-plus-pane views for publications, projects and roles. It is styled with plain CSS (`op-*` classes in `one-page.css`), not Tailwind.
@@ -74,7 +80,7 @@ In `home.ts`, strings in `[brackets]` are for the owner to fill in, and `media` 
 
 ### Project material
 
-`all-projects/` is a git submodule (`anoushkrit/all-projects`, public): one folder per project with a README and images, the source for showcasing work. Fetch it with `git submodule update --init`. The build does not read it; copy a figure into `public/projects/` as `.webp` to show it (the originals are large). Change its contents in its own repo, then update the pointer here with `git submodule update --remote all-projects`.
+`all-projects/` is a git submodule (`anoushkrit/all-projects`, public): one folder per project with a README and images, the source for showcasing work. Fetch it with `git submodule update --init`. The build reads only its READMEs (for `/ask`); copy a figure into `public/projects/` as `.webp` to show it (the originals are large). Change its contents in its own repo, then update the pointer here with `git submodule update --remote all-projects`.
 
 ### Styling constraints
 

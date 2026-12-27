@@ -17,6 +17,8 @@ All on Cloudflare's free plan. No sign-ups or accounts. Limits below were read f
 
 ## 1. Ask about my work
 
+Status: stages 1 and 2 are built at `/ask`. Granite is the model; `glm-4.7-flash` returned empty answers with the same token limit. Questions are not stored. Turnstile is not added yet: the per-visitor and daily limits are the only protection. Stage 3 (tools) is not built.
+
 A visitor asks a question; an agent searches the owner's work, ranks what it finds, puts the best passages in context and answers with links to the sources.
 
 ### Corpus
