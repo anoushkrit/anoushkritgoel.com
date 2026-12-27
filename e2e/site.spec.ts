@@ -125,3 +125,25 @@ test.describe("served files", () => {
     expect((await request.get("/no-such-page")).status()).toBe(404);
   });
 });
+
+// The counter lives in the Worker, so `next start` does not have it.
+test.describe("visit counter", () => {
+  const base = process.env.BASE_URL ?? "";
+  test.skip(!base, "needs the Workers runtime");
+
+  test("serves the badge and refuses other origins", async ({ request }) => {
+    const badge = await request.get("/api/visits.svg");
+    expect(badge.status()).toBe(200);
+    expect(badge.headers()["content-type"]).toContain("image/svg+xml");
+    expect((await request.post("/api/visit", { headers: { origin: "https://example.com" } })).status()).toBe(403);
+  });
+
+  // Writes a visit, so only against the local preview: the live total must stay real.
+  test("adds a visit", async ({ request }, info) => {
+    test.skip(!base.includes("localhost") || info.project.name !== "desktop", "local preview only");
+    const count = async () => Number((await (await request.get("/api/visits.svg")).text()).match(/visits: ([\d,]+)/)![1].replace(/,/g, ""));
+    const before = await count();
+    expect((await request.post("/api/visit", { headers: { origin: new URL(base).origin } })).status()).toBe(204);
+    expect(await count()).toBe(before + 1);
+  });
+});

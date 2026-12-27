@@ -1,5 +1,7 @@
 # anoushkritgoel.com
 
+![Visits to anoushkritgoel.com](https://anoushkritgoel.com/api/visits.svg)
+
 Source of [anoushkritgoel.com](https://anoushkritgoel.com), the portfolio of Anoushkrit Goel: research on 3D vision and medical AI, publications, projects and experience.
 
 Built with Next.js 16 (App Router), React 19 and Tailwind CSS 4, and deployed to Cloudflare Workers with [OpenNext](https://opennext.js.org/cloudflare).
@@ -40,6 +42,7 @@ The site runs at http://localhost:3000.
 | `pnpm run check` | Lint, build, type check and Playwright tests |
 | `pnpm preview` | Build and run on the local Workers runtime |
 | `pnpm run deploy` | Build and deploy to Cloudflare (needs access to the account) |
+| `pnpm run release` | All checks, deploy, then check the live site |
 
 ## Editing content
 
