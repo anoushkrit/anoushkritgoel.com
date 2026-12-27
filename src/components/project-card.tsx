@@ -129,8 +129,8 @@ export function ProjectCard({
       )}
 
       <div className="p-5 sm:p-6 flex flex-col gap-3 flex-1">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex flex-col gap-1 flex-1 min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex flex-col gap-1 flex-1 min-w-[11rem]">
             <div className="flex items-center gap-2 flex-wrap">
               <Link href={href || "#"} className="hover:underline">
                 <h3 className="font-bold text-base sm:text-lg leading-snug text-foreground group-hover:text-rose-400 transition-colors flex items-center gap-1">
