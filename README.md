@@ -36,7 +36,8 @@ The site runs at http://localhost:3000.
 | `pnpm dev` | Development server |
 | `pnpm build` | Production build |
 | `pnpm lint` | ESLint |
-| `pnpm exec tsc --noEmit` | Type check (run after `dev` or `build`, which generate the blog content types) |
+| `pnpm typecheck` | Type check (run after `dev` or `build`, which generate the blog content types) |
+| `pnpm run check` | Lint, build, type check and Playwright tests |
 | `pnpm preview` | Build and run on the local Workers runtime |
 | `pnpm run deploy` | Build and deploy to Cloudflare (needs access to the account) |
 

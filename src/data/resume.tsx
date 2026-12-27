@@ -1027,7 +1027,7 @@ export const ALL_PROJECTS_DETAILS: readonly ProjectDetail[] = [
     subtitle: "Dense Architectural Blueprint Callout & Vector OCR Pipeline",
     category: "Employment Project",
     organization: "Attentive.AI",
-    orgSlug: "attentive.ai",
+    orgSlug: "attentive-ai",
     dates: "Jun 2025 - Present",
     technologies: ["Vector Path Tokenization", "DEIMv2", "DINOv3", "Text Region Proposal", "OpenCV", "PyTorch"],
     shortDescription:

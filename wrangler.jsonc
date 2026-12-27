@@ -5,6 +5,8 @@
   "compatibility_date": "2026-07-13",
   "compatibility_flags": ["nodejs_compat"],
   "minify": true,
+  // The minifier's name helper leaks into next-themes' inline script ("e is not defined").
+  "keep_names": false,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

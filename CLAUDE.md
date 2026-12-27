@@ -16,15 +16,17 @@ pnpm install
 pnpm dev            # next dev
 pnpm build          # next build
 pnpm lint           # eslint (lint:fix to autofix)
-pnpm exec tsc --noEmit
+pnpm typecheck
+pnpm test:e2e       # Playwright; serves the last build, or set BASE_URL
+pnpm run check      # lint, build, typecheck, test:e2e
 pnpm preview        # OpenNext build, served by the local Workers runtime
 pnpm run deploy     # OpenNext build + deploy to the live domain
 ```
 
 - Use `pnpm run deploy`. Bare `pnpm deploy` is a pnpm built-in and does not run the script.
-- There are no tests and no CI config in the repo. Check changes with `lint`, `build` and `tsc`.
+- Deploying, previewing and live checks: use the `deploy-website` skill. There is no CI, so those checks only run when someone runs them.
+- One test: `pnpm test:e2e -g "facet tabs"`.
 - Run `tsc` after `dev` or `build`: the `content-collections` import resolves to `.content-collections/generated`, which only those create. On a fresh clone it reports errors in the blog pages.
-- `pnpm lint` already fails on two `react/no-unescaped-entities` errors in `src/components/section/projects-section.tsx`.
 - On this machine Node is not on `PATH`; `conda activate ally` provides Node 22.
 
 ## Architecture
