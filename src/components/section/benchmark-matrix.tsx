@@ -71,7 +71,7 @@ export default function BenchmarkMatrix() {
       <div className="overflow-x-auto rounded-2xl border border-border/70 bg-card/60 backdrop-blur-xl">
         <table className="w-full text-left text-xs sm:text-sm border-collapse">
           <thead>
-            <tr className="border-b border-border/70 bg-muted/40 font-mono uppercase text-[10px] text-muted-foreground tracking-wider">
+            <tr className="border-b border-border/70 bg-muted/40 font-mono uppercase text-xs text-muted-foreground tracking-wider">
               <th className="py-3.5 px-4 font-bold">Domain & Task</th>
               <th className="py-3.5 px-4 font-bold text-red-400">Architectural Solution</th>
               <th className="py-3.5 px-4 font-bold">Baseline Benchmark</th>
@@ -103,7 +103,7 @@ export default function BenchmarkMatrix() {
                   </span>
                 </td>
                 <td className="py-4 px-4 text-right">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono font-bold uppercase">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold uppercase">
                     {row.deployment}
                   </span>
                 </td>

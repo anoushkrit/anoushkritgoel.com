@@ -123,7 +123,7 @@ export default function ExpertiseBentoMatrix() {
                     <div className={`p-2.5 rounded-xl border ${pillar.accentColor} transition-transform group-hover:scale-105`}>
                       <Icon className="size-5" />
                     </div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-red-500/30 bg-red-500/10 text-red-400">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-red-500/30 bg-red-500/10 text-red-400">
                       {pillar.highlightBadge}
                     </span>
                   </div>
@@ -158,7 +158,7 @@ export default function ExpertiseBentoMatrix() {
                     {pillar.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 rounded-md border border-border/80 bg-background/80 text-muted-foreground text-[10px] font-mono font-medium"
+                        className="px-2 py-0.5 rounded-md border border-border/80 bg-background/80 text-muted-foreground text-xs font-mono font-medium"
                       >
                         {tech}
                       </span>

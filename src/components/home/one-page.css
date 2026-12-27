@@ -141,11 +141,11 @@
 .op-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .op-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .op-card-title { font-variant-numeric: lining-nums; font-family: var(--font-display), serif; font-weight: 600; font-size: 19px; }
-.op-card-when { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.op-card-when { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .op-card-sub { font-size: 13px; line-height: 1.45; color: var(--muted); }
 .op-card-foot { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; }
 .op-card-foot i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
-.op-card-foot em { margin-left: auto; font-style: normal; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.op-card-foot em { margin-left: auto; font-style: normal; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 
 .op-pane { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
 .op-pane h3 { font-size: 50px; line-height: 1.04; letter-spacing: -0.01em; }

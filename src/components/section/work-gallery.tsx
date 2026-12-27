@@ -69,7 +69,7 @@ export default function WorkGallery() {
           <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
             Research & Industry AI Showcase
           </span>
-          <Badge variant="outline" className="text-[10px] font-mono border-rose-500/20 text-rose-400">
+          <Badge variant="outline" className="text-xs font-mono border-rose-500/20 text-rose-400">
             6 Core Domains
           </Badge>
         </div>
@@ -97,7 +97,7 @@ export default function WorkGallery() {
                 {/* High Contrast Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent p-4 flex flex-col justify-between transition-opacity duration-300">
                   <div className="flex justify-between items-start">
-                    <Badge className="text-[10px] font-semibold bg-black/60 backdrop-blur-md text-white border border-white/20">
+                    <Badge className="text-xs font-semibold bg-black/60 backdrop-blur-md text-white border border-white/20">
                       {item.org}
                     </Badge>
                     <div className="p-1 rounded-full bg-black/50 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -106,7 +106,7 @@ export default function WorkGallery() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a9c1ea]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#a9c1ea]">
                       {item.category}
                     </span>
                     <h4 className="text-white text-xs sm:text-sm font-semibold leading-snug mt-0.5 line-clamp-2">

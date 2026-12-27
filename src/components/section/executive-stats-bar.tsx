@@ -75,7 +75,7 @@ export default function ExecutiveStatsBar() {
                   <span className="text-xs font-semibold text-muted-foreground block mt-0.5">
                     {stat.label}
                   </span>
-                  <span className="text-[11px] font-mono text-red-400/90 block mt-1">
+                  <span className="text-xs font-mono text-red-400/90 block mt-1">
                     {stat.subtext}
                   </span>
                 </div>

@@ -73,7 +73,7 @@ export function PublicationItem({
               {title}
             </h3>
             {isRankA && (
-              <Badge className="bg-amber-500/10 text-amber-500 border border-amber-500/30 text-[10px] font-semibold py-0 px-2">
+              <Badge className="bg-amber-500/10 text-amber-500 border border-amber-500/30 text-xs font-semibold py-0 px-2">
                 Rank A
               </Badge>
             )}
@@ -119,7 +119,7 @@ export function PublicationItem({
                   onClick={(e) => e.stopPropagation()}
                 >
                   <Badge
-                    className="flex items-center gap-1 text-[10px] font-semibold bg-secondary text-secondary-foreground hover:bg-muted py-0.5 px-2 rounded-md border border-border/60"
+                    className="flex items-center gap-1 text-xs font-semibold bg-secondary text-secondary-foreground hover:bg-muted py-0.5 px-2 rounded-md border border-border/60"
                   >
                     {linkItem.icon}
                     {linkItem.type}
@@ -138,7 +138,7 @@ export function PublicationItem({
                 ) : (
                   <CodeXml className="size-3.5 text-rose-400" />
                 )}
-                <span className="text-[10px] font-semibold text-muted-foreground">
+                <span className="text-xs font-semibold text-muted-foreground">
                   {copied ? "Copied" : "BibTeX"}
                 </span>
               </button>

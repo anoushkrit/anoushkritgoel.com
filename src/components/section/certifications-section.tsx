@@ -46,7 +46,7 @@ export default function CertificationsSection() {
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1 font-medium">{cert.issuer}</p>
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-muted-foreground border-t border-border/50 pt-2 font-mono">
+                <div className="flex items-center justify-between text-xs text-muted-foreground border-t border-border/50 pt-2 font-mono">
                   <span>{cert.date}</span>
                   {cert.credentialId && cert.credentialId !== "N/A" && (
                     <span className="text-emerald-400/90">ID: {cert.credentialId}</span>

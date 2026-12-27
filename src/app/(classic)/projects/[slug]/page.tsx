@@ -147,7 +147,7 @@ export default async function ProjectDetailPage({
           {/* Results Highlight Box */}
           {project.results && (
             <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 flex flex-col gap-1 text-xs sm:text-sm">
-              <span className="font-bold uppercase tracking-wider text-[10px] text-emerald-400 font-mono">
+              <span className="font-bold uppercase tracking-wider text-xs text-emerald-400 font-mono">
                 Key Result & Impact Benchmark
               </span>
               <p className="font-semibold leading-relaxed">{project.results}</p>
