@@ -32,7 +32,7 @@ const PILLARS: ExpertisePillar[] = [
     highlights: [
       "Outperformed Harvard Medical School (TractCloud) & SCIL Canada (FIESTA) on diffusion MRI tractography.",
       "Novel dual-masking pretraining and multi-embedding representation learning for 3D streamlines.",
-      "Published at ICPR 2024 (TractoEmbed, TractRL-former) & ISBI 2026 (TrackletGPT).",
+      "Published at ICPR 2024 (TractoEmbed, Tract-RLFormer) & ISBI 2026 (TrackletGPT).",
     ],
     techStack: ["PyTorch3D", "PointGPT", "Open3D", "Fury.gl", "ONNX", "Protobuf"],
     featuredLink: { label: "View ICPR / ISBI Papers", href: "#achievements" },

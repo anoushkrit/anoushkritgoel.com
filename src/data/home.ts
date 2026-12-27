@@ -84,7 +84,7 @@ export const FACETS: Facet[] = [
     points: ["Built the hardware, signal pipeline and beat annotation models", "Released pyCardiograms, an open signal library", "Learned to ship with a small team and a short runway"] },
   { id: "datascientist", label: "Data Scientist", noun: "data scientist", cta: "See industry experience", href: "#experience",
     statement: "Six years shipping models in industry, from mobile ultrasound triage to MLOps for Reliance Jio.",
-    stats: [{ value: "4", label: "companies" }, { value: "Lead", label: "Cortex AI team, StatusNeo" }, { value: "Now", label: "Research Engineer, Attentive.AI" }],
+    stats: [{ value: "4", label: "companies" }, { value: "Lead", label: "Cortex AI team, StatusNeo" }, { value: "Now", label: "Research Engineer 2, Attentive.AI" }],
     media: ["Attentive.AI", "StatusNeo", "Gamezop"],
     points: ["Vector AI and plan OCR on engineering drawings", "Framework-agnostic model library on ONNX and Protobuf", "Clickstream MDPs for deposit prediction", "On-device breast ultrasound classification"] },
   { id: "artist", label: "Artist", noun: "artist, at times", cta: "See the gallery", href: "",
