@@ -189,7 +189,12 @@
 
 @media (max-width: 720px) {
   .op-main { padding: 32px 16px 72px; gap: 64px; }
+  /* Not pinned on phones: the wrapped menu would cover too much of the screen. */
+  .op-header { position: static; }
   .op-nav { padding: 12px 16px; }
+  .op-links { gap: 0 20px; }
+  .op-links a { display: inline-block; padding: 8px 0; }
+  .op-main > section { scroll-margin-top: 16px; }
   .op-section-head h2 { font-size: 38px; }
   .op-pane h3 { font-size: 38px; }
   .op-facet-dark, .op-facet-light { padding: 22px; }
