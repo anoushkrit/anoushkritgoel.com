@@ -1,0 +1,3 @@
+[submodule "all-projects"]
+	path = all-projects
+	url = https://github.com/anoushkrit/all-projects

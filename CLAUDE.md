@@ -72,6 +72,10 @@ Links between them are by string:
 
 In `home.ts`, strings in `[brackets]` are for the owner to fill in, and `media` / `photos` entries show as placeholder captions unless they start with `/` (an image under `public/`). Don't invent content for them. Figures in `public/projects/` come from the `anoushkrit/all-projects` repo, with captions following its READMEs. Publication details follow the published versions (DOI).
 
+### Project material
+
+`all-projects/` is a git submodule (`anoushkrit/all-projects`, public): one folder per project with a README and images, the source for showcasing work. Fetch it with `git submodule update --init`. The build does not read it; copy a figure into `public/projects/` as `.webp` to show it (the originals are large). Change its contents in its own repo, then update the pointer here with `git submodule update --remote all-projects`.
+
 ### Styling constraints
 
 - Three colours only: ink, paper and accent, plus shades of them. `globals.css` remaps every Tailwind hue (`rose`, `emerald`, `amber`, …) to the accent, so `text-rose-400` in the classic pages renders blue. The same palette is declared separately in `one-page.css`.
