@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 [ "$(git branch --show-current)" = main ] || { echo "Release from main." >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "Commit or stash your changes first." >&2; exit 1; }
 git pull --ff-only
+git submodule update --init
 
 echo "== 1/4 lint, build, type check, tests"
 pnpm run check

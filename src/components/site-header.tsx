@@ -26,6 +26,7 @@ export function SiteHeader({ onHome = false }: { onHome?: boolean }) {
           {SECTIONS.map(([id, label]) => (
             <a key={id} href={href(id)}>{label}</a>
           ))}
+          <Link href="/ask">Ask</Link>
           {!onHome && <Link href="/blog">Blog</Link>}
         </div>
       </nav>

@@ -1,6 +1,9 @@
-// Worker entry: the visit counter, and the OpenNext app for everything else.
+// Worker entry: the visit counter, /api/ask, and the OpenNext app for everything else.
 // Plain JS so the type check does not need the build output or Workers types.
 import app from "./.open-next/worker.js";
+import { ask } from "./ask.js";
+
+export { AskLimiter } from "./ask.js";
 
 /** One instance holds the total. A Durable Object handles requests one at a time. */
 export class VisitCounter {
@@ -45,6 +48,9 @@ const worker = {
       if (!origin || new URL(origin).host !== url.host) return new Response(null, { status: 403 });
       await counter(request, env);
       return new Response(null, { status: 204 });
+    }
+    if (url.pathname === "/api/ask" && request.method === "POST") {
+      return ask(request, env, (path) => app.fetch(new Request(new URL(path, url)), env, ctx));
     }
     return app.fetch(request, env, ctx);
   },

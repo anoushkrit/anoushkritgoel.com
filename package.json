@@ -12,7 +12,7 @@
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "deploy": "bash scripts/deploy.sh",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "preview": "bash scripts/preview.sh",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test:e2e",

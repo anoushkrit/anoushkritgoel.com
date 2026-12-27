@@ -1,4 +1,5 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { search } from "../src/lib/search.mjs";
 
 /** Paths listed in the sitemap. Its URLs carry the production domain, so keep only the path. */
 async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
@@ -145,5 +146,42 @@ test.describe("visit counter", () => {
     const before = await count();
     expect((await request.post("/api/visit", { headers: { origin: new URL(base).origin } })).status()).toBe(204);
     expect(await count()).toBe(before + 1);
+  });
+});
+
+test.describe("ask about my work", () => {
+  test("ranks the expected source first and nothing for unrelated words", async ({ request }) => {
+    const passages = await (await request.get("/ask-index.json")).json();
+    expect(passages.some((p: { title: string }) => p.title === "TractoAware"), "submodule write-ups").toBe(true);
+    for (const [question, expected] of [
+      ["What is TractoEmbed?", /tractoembed/i],
+      ["3D Slicer extension for tractography", /slicer/i],
+      ["cardiac wearable with seismocardiogram", /teresa|tensr|cardiogram/i],
+      ["breast cancer ultrasound app", /cadtnet/i],
+      ["clickstream deposit prediction", /clickvision|gamezop/i],
+      ["moon rover reinforcement learning", /vikram/i],
+    ] as const) {
+      expect.soft(search(passages, question)[0]?.title ?? "", question).toMatch(expected);
+    }
+    expect(search(passages, "banana pancake recipe")).toEqual([]);
+  });
+
+  // The answer endpoint is stubbed: tests must not spend the model allowance.
+  test("shows sources and the answer", async ({ page }) => {
+    await page.route("**/api/ask", (route) => route.fulfill({ json: { answer: "Stub answer [1]." } }));
+    await page.goto("/ask", { waitUntil: "networkidle" });
+    await page.getByLabel("Your question").fill("What is TractoEmbed?");
+    await page.getByRole("button", { name: "Ask", exact: true }).click();
+    await expect(page.getByTestId("sources")).toContainText("TractoEmbed");
+    await expect(page.getByText("Stub answer [1].")).toBeVisible();
+  });
+
+  test("the endpoint refuses other origins and empty questions", async ({ request }) => {
+    const base = process.env.BASE_URL;
+    test.skip(!base, "needs the Workers runtime");
+    const origin = new URL(base!).origin;
+    const foreign = await request.post("/api/ask", { headers: { origin: "https://example.com" }, data: { question: "TractoEmbed" } });
+    expect(foreign.status()).toBe(403);
+    expect((await request.post("/api/ask", { headers: { origin }, data: { question: "" } })).status()).toBe(400);
   });
 });
