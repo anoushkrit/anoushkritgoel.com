@@ -41,17 +41,22 @@ Open the screenshots and look at them. `test:e2e` empties `test-results/`, so ta
 
 ## 3. Deploy
 
-Wrangler needs Cloudflare credentials. Check with `pnpm exec wrangler whoami`; with a token kept in the encrypted env file, check `dotenvx get CLOUDFLARE_API_TOKEN -f ~/Github/.env --mask`. If neither works, stop and ask the user to do one of these **in their own terminal** (never paste a token into the chat):
+The credential is `CLOUDFLARE_API_TOKEN`, a scoped token encrypted in this repo's `.env`. Check it first:
 
-- ` dotenvx set CLOUDFLARE_API_TOKEN "<token>" -f ~/Github/.env` (token from the "Edit Cloudflare Workers" template)
-- `pnpm exec wrangler login` (browser sign-in; over SSH, forward port 8976 first)
+```bash
+dotenvx run -f .env --quiet -- sh -c 'curl -sS https://api.cloudflare.com/client/v4/user/tokens/verify -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"'
+```
+
+If it is not `active`, stop and ask the user to set a new one **in their own terminal** (never in the chat), made from the "Edit Cloudflare Workers" template: ` dotenvx set CLOUDFLARE_API_TOKEN "<token>" -f .env`.
 
 ```bash
 git switch main && git pull --ff-only
-dotenvx run -f ~/Github/.env -- pnpm run deploy    # or plain `pnpm run deploy` after `wrangler login`
+pnpm run deploy          # scripts/deploy.sh
 ```
 
-`pnpm run deploy`, not `pnpm deploy` (a pnpm built-in). The deploy step has not yet been run from this skill; correct this section after the first successful one.
+Always deploy through `pnpm run deploy`. A direct `opennextjs-cloudflare build` with `.env` present copies its values into the Worker bundle; the script hides `.env` during the build and refuses to upload if the token is in the output. If it is interrupted and `.env` is gone, rename `.env.hidden-during-build` back. `pnpm deploy` (without `run`) is a pnpm built-in.
+
+To roll back, run `wrangler deployments list` for the version IDs, then `wrangler rollback <version-id>`, with the token loaded.
 
 ## 4. Verify the live site
 
