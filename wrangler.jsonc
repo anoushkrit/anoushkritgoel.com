@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "personal-website-anoushkritgoel",
-  "main": ".open-next/worker.js",
+  "main": "worker.js",
   "compatibility_date": "2026-07-13",
   "compatibility_flags": ["nodejs_compat"],
   "minify": true,
@@ -11,6 +11,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "durable_objects": {
+    "bindings": [{ "name": "VISITS", "class_name": "VisitCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitCounter"] }],
   "observability": {
     "enabled": true
   },

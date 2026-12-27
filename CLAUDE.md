@@ -16,6 +16,12 @@ This repo has its own dotenvx files. The Cloudflare credential is `CLOUDFLARE_AP
 - **`.env` may be committed and pushed**, but only while every value in it is encrypted. It is git-ignored, so add it with `git add -f .env`, after checking it holds no plaintext value. The repository is public.
 - **Never commit or push `.env.keys`**, the private key that decrypts `.env`. Never read, print or copy it either.
 
+## Learned the hard way
+
+- A build with `.env` present copies its values into the Worker bundle. It nearly uploaded a Cloudflare Global API Key. Never run a bare OpenNext build and deploy; use `pnpm run deploy` or `pnpm run release`.
+- `next start` passing says little about Cloudflare: blog posts, the preview image and the theme script all broke only on Workers. Test on `pnpm preview` too.
+- Use the scoped `CLOUDFLARE_API_TOKEN`, not a Global API Key.
+
 ## Commands
 
 ```bash
@@ -28,6 +34,7 @@ pnpm test:e2e       # Playwright; serves the last build, or set BASE_URL
 pnpm run check      # lint, build, typecheck, test:e2e
 pnpm preview        # OpenNext build, served by the local Workers runtime
 pnpm run deploy     # OpenNext build + deploy to the live domain
+pnpm run release    # every check, deploy, then live checks
 ```
 
 - Use `pnpm run deploy`. Bare `pnpm deploy` is a pnpm built-in and does not run the script.
@@ -37,6 +44,8 @@ pnpm run deploy     # OpenNext build + deploy to the live domain
 - On this machine Node is not on `PATH`; `conda activate ally` provides Node 22.
 
 ## Architecture
+
+`worker.js` is the Worker entry: it serves the visit counter (`/api/visit`, `/api/visits.svg`, a Durable Object) and passes everything else to OpenNext. The counter does not exist under `next dev` or `next start`.
 
 ### Two page families
 

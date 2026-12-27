@@ -1,4 +1,5 @@
 import { ThemeProvider } from "@/components/theme-provider";
+import { VisitBeacon } from "@/components/visit-beacon";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA, ALL_PROJECTS_DETAILS } from "@/data/resume";
 import { cn } from "@/lib/utils";
@@ -116,6 +117,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <VisitBeacon />
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false}>
           <TooltipProvider delayDuration={0}>
             {children}

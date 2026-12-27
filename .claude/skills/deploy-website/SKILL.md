@@ -9,6 +9,14 @@ All paths and commands are from the repo root. The harness is the Playwright sui
 
 Deploying changes a public site. Deploy only when the user asked for it, from an up-to-date `main`.
 
+## Release (all checks, then deploy)
+
+```bash
+pnpm run release     # scripts/release.sh, from a clean, up-to-date main
+```
+
+It runs `check`, the Playwright suite on the Workers preview, the deploy, then the suite and screenshots against the live site, and stops at the first failure. The sections below are the same steps one at a time, for when one fails or when only testing a change.
+
 ## Setup
 
 ```bash
@@ -70,6 +78,10 @@ Pages carry `s-maxage=31536000`. If a page still shows old content, say so; the 
 ## What the checks cover
 
 Every sitemap page (status, title, `h1`, no sideways scroll, no script errors) on desktop and mobile; internal links and images; homepage tabs, filters and cards; Scholar ID format; security headers; crawler files, preview image, one blog post and the 404. Unfilled `[placeholders]` and third-party failures print warnings without failing.
+
+## Visit counter
+
+`worker.js` counts visits in the `VisitCounter` Durable Object; the README badge is `/api/visits.svg`. `components/visit-beacon.tsx` sends one visit per browser per day and skips automated browsers, so the checks do not inflate it. A release that changed a Durable Object migration cannot be rolled back past it.
 
 ## Gotchas
 
