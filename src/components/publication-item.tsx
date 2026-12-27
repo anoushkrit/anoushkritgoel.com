@@ -79,7 +79,7 @@ export function PublicationItem({
             )}
           </div>
           {authors && (
-            <p className="text-xs text-muted-foreground/90 truncate">{authors}</p>
+            <p className="text-xs text-muted-foreground/90">{authors}</p>
           )}
           <div className="flex items-center gap-2 flex-wrap text-xs font-mono text-rose-400/90">
             {year && <span>{year}</span>}
