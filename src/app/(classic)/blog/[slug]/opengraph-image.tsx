@@ -1,10 +1,10 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
  
 
 import { ImageResponse } from "next/og";
 import { allPosts } from "content-collections";
 import { DATA } from "@/data/resume";
-
-export const runtime = "edge";
 
 export const alt = "Blog Post";
 export const size = {
@@ -13,21 +13,15 @@ export const size = {
 };
 export const contentType = "image/png";
 
+export function generateStaticParams() {
+    return allPosts.map((post) => ({ slug: post._meta.path.replace(/\.mdx$/, "") }));
+}
+
 const getFontData = async () => {
     try {
         const [cabinetGrotesk, clashDisplay] = await Promise.all([
-            fetch(
-                new URL(
-                    "../../../../../public/fonts/CabinetGrotesk-Medium.ttf",
-                    import.meta.url
-                )
-            ).then((res) => res.arrayBuffer()),
-            fetch(
-                new URL(
-                    "../../../../../public/fonts/ClashDisplay-Semibold.ttf",
-                    import.meta.url
-                )
-            ).then((res) => res.arrayBuffer()),
+            readFile(join(process.cwd(), "public/fonts/CabinetGrotesk-Medium.ttf")),
+            readFile(join(process.cwd(), "public/fonts/ClashDisplay-Semibold.ttf")),
         ]);
         return { cabinetGrotesk, clashDisplay };
     } catch (error) {

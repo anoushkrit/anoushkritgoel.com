@@ -1,47 +1,57 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# anoushkritgoel.com
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+Source of [anoushkritgoel.com](https://anoushkritgoel.com), the portfolio of Anoushkrit Goel: research on 3D vision and medical AI, publications, projects and experience.
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+Built with Next.js 16 (App Router), React 19 and Tailwind CSS 4, and deployed to Cloudflare Workers with [OpenNext](https://opennext.js.org/cloudflare).
 
-# Features
+![A tour of the homepage: publications and projects](docs/site.gif)
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+## Pages
 
-# Getting Started Locally
+| Route | What it shows |
+|---|---|
+| `/` | One-page overview: publications, projects, experience and education |
+| `/details` | Full profile |
+| `/projects/[slug]` | Write-up of a paper or project |
+| `/work/[slug]` | A role and the projects built in it |
+| `/blog` | Posts written in MDX |
 
-1. Clone this repository to your local machine:
+## Getting started
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
+You need Node 22 and [pnpm](https://pnpm.io).
 
-2. Move to the cloned directory
+```bash
+git clone https://github.com/anoushkrit/anoushkritgoel.com
+cd anoushkritgoel.com
+pnpm install
+pnpm dev
+```
 
-   ```bash
-   cd portfolio
-   ```
+The site runs at http://localhost:3000.
 
-3. Install dependencies:
+## Commands
 
-   ```bash
-   pnpm install
-   ```
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Development server |
+| `pnpm build` | Production build |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | Type check (run after `dev` or `build`, which generate the blog content types) |
+| `pnpm run check` | Lint, build, type check and Playwright tests |
+| `pnpm preview` | Build and run on the local Workers runtime |
+| `pnpm run deploy` | Build and deploy to Cloudflare (needs access to the account) |
 
-4. Start the local Server:
+## Editing content
 
-   ```bash
-   pnpm dev
-   ```
+| To change | Edit |
+|---|---|
+| Homepage papers, projects and roles | `src/data/home.ts` |
+| Profile, detail pages, sitemap and metadata | `src/data/resume.tsx` |
+| Blog posts | `content/*.mdx` |
+| Summaries for LLM crawlers | `public/llms.txt`, `public/llms-full.txt` |
 
-5. Open the [Config file](./src/data/resume.tsx) and make changes
+The same fact can appear in more than one of these, so update each of them together.
 
-# License
+## Credits and licence
 
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+Started from [dillionverma/portfolio](https://github.com/dillionverma/portfolio), with [shadcn/ui](https://ui.shadcn.com/) and [Magic UI](https://magicui.design/) components. The code is under the [MIT licence](LICENSE).

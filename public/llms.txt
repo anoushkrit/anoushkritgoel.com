@@ -13,7 +13,7 @@
 - Contact Email: anoushkrit.work@gmail.com
 - GitHub: https://github.com/anoushkrit
 - LinkedIn: https://www.linkedin.com/in/anoushkrit-goel/
-- Google Scholar: https://scholar.google.com/citations?user=anoushkritgoel
+- Google Scholar: https://scholar.google.com/citations?user=OYQs0O0AAAAJ
 
 ## Key Peer-Reviewed Research Publications
 - TrackletGPT: A Language-Like GPT Framework for White Matter Tract Segmentation (IEEE ISBI 2026, London, Rank A)
