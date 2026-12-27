@@ -142,7 +142,7 @@ export const PROJECTS: Project[] = [
   { id: "slicertracto", slug: "slicer-tracto", title: "SlicerTracto", org: "IIT Mandi", when: "2024 – now", kind: "Software",
     blurb: "3D Slicer extension for tractography.",
     desc: "An open-source 3D Slicer extension that brings reconstruction, tracking, segmentation and visualisation of white matter tracts into one desktop tool for clinicians.",
-    points: ["Runs inside 3D Slicer with DIPY and Scilpy backends", "Optional GPU offloading"], links: [],
+    points: ["Runs inside 3D Slicer with DIPY and Scilpy backends", "Optional GPU offloading"], links: [["Code", "https://github.com/anoushkrit/SlicerTracto"]],
     figure: { src: "/projects/slicertracto-quickbundles.webp", caption: "SlicerTracto in 3D Slicer: QuickBundles clustering of a tractogram." } },
   { id: "sculpt3d", slug: "sculpt3d", title: "Sculpt3D", org: "IIT Mandi", when: "2025", kind: "Software",
     blurb: "Text and sketch to 3D point clouds, with region edits.",

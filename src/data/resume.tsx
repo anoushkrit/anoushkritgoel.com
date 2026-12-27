@@ -377,7 +377,7 @@ export const DATA = {
         },
         {
           type: "GitHub",
-          href: "https://github.com/anoushkrit/all-projects",
+          href: "https://github.com/anoushkrit/TractoGPT",
           icon: <Icons.github className="h-4 w-4" />,
         },
         {
@@ -511,7 +511,7 @@ export const DATA = {
         },
         {
           type: "GitHub",
-          href: "https://github.com/anoushkrit/all-projects",
+          href: "https://github.com/anoushkrit/SlicerTracto",
           icon: <Icons.github className="h-4 w-4" />,
         },
       ],
@@ -744,7 +744,7 @@ export const ALL_PROJECTS_DETAILS: readonly ProjectDetail[] = [
     category: "Software & Tool",
     organization: "IIT Mandi",
     orgSlug: "iit-mandi",
-    githubUrl: "https://github.com/anoushkrit/all-projects",
+    githubUrl: "https://github.com/anoushkrit/SlicerTracto",
     dates: "Dec 2024 - Present",
     technologies: ["3D Slicer Extension", "DIPY", "Scilpy", "PyTorch", "Python", "Qt GUI"],
     image: "/projects/slicertracto-quickbundles.webp",
@@ -910,7 +910,7 @@ export const ALL_PROJECTS_DETAILS: readonly ProjectDetail[] = [
     category: "Paper",
     organization: "IIT Mandi",
     orgSlug: "iit-mandi",
-    githubUrl: "https://github.com/anoushkrit/all-projects",
+    githubUrl: "https://github.com/anoushkrit/TractoGPT",
     paperUrl: "https://doi.org/10.1109/ISBI60581.2025.10981049",
     arxivUrl: "https://arxiv.org/abs/2501.15464",
     dates: "ISBI 2025",
