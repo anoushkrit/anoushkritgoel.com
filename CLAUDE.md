@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Personal academic portfolio at anoushkritgoel.com, aimed at PhD applications: Next.js 16 (App Router), React 19, Tailwind 4, deployed to **Cloudflare Workers** through OpenNext. It started from the [dillionverma/portfolio](https://github.com/dillionverma/portfolio) template.
+
+## Accounts
+
+- **GitHub:** the personal account `anoushkrit`, committing as `anoushkrit <anoushkritgoel@gmail.com>` (set in this repo's local git config). Never use the work GitHub account or identity here.
+- **Claude:** work in this repo with the Claude account `anoushkrit@attentive.ai`. This applies to Claude only, not to git or GitHub. If the session is on another account, tell the user; don't switch accounts yourself.
+
+## Commands
+
+```bash
+pnpm install
+pnpm dev            # next dev
+pnpm build          # next build
+pnpm lint           # eslint (lint:fix to autofix)
+pnpm exec tsc --noEmit
+pnpm preview        # OpenNext build, served by the local Workers runtime
+pnpm run deploy     # OpenNext build + deploy to the live domain
+```
+
+- Use `pnpm run deploy`. Bare `pnpm deploy` is a pnpm built-in and does not run the script.
+- There are no tests and no CI config in the repo. Check changes with `lint`, `build` and `tsc`.
+- Run `tsc` after `dev` or `build`: the `content-collections` import resolves to `.content-collections/generated`, which only those create. On a fresh clone it reports errors in the blog pages.
+- `pnpm lint` already fails on two `react/no-unescaped-entities` errors in `src/components/section/projects-section.tsx`.
+- On this machine Node is not on `PATH`; `conda activate ally` provides Node 22.
+
+## Architecture
+
+### Two page families
+
+- `/` is a single client component, `src/components/home/one-page.tsx`: facet tabs, and list-plus-pane views for publications, projects and roles. It is styled with plain CSS (`op-*` classes in `one-page.css`), not Tailwind.
+- `src/app/(classic)/` holds `/details`, `/blog`, `/projects/[slug]` and `/work/[slug]`, styled with Tailwind and the tokens in `globals.css`.
+
+`SiteHeader` is shared by both and imports `one-page.css`.
+
+### Content lives in several places
+
+- `src/data/resume.tsx`: `DATA` (profile, contact, work, education, awards) and `ALL_PROJECTS_DETAILS`. Drives the classic pages, the sitemap, metadata and the JSON-LD in `src/app/layout.tsx`.
+- `src/data/home.ts`: the homepage's own copy of roles, papers and projects. It takes only name, email, social links and the PhD badge from `DATA`.
+- `public/llms.txt` and `public/llms-full.txt`: hand-written summaries for LLM crawlers.
+- `src/app/layout.tsx`: job title, employer, `alumniOf` and `knowsAbout` are hardcoded in the JSON-LD.
+
+A change to a fact (paper, role, date, link) has to be made in each of these; nothing keeps them in step.
+
+Links between them are by string:
+
+- `slug` in `home.ts` must match a `slug` in `resume.tsx`, or the "Full write-up" and "More about this role" links 404.
+- A role's `projects` names are matched against `PAPERS[].short`, then `PROJECTS[].title`, then `EXTRA_PROJECT_PAGES`; a name with no match renders as an unlinked chip.
+
+### Homepage placeholders
+
+In `home.ts`, strings in `[brackets]` are for the owner to fill in, and `media` / `photos` entries show as placeholder captions unless they start with `/` (an image under `public/`). Don't invent content for them. Figures in `public/projects/` come from the `anoushkrit/all-projects` repo, with captions following its READMEs. Publication details follow the published versions (DOI).
+
+### Styling constraints
+
+- Three colours only: ink, paper and accent, plus shades of them. `globals.css` remaps every Tailwind hue (`rose`, `emerald`, `amber`, …) to the accent, so `text-rose-400` in the classic pages renders blue. The same palette is declared separately in `one-page.css`.
+- Light theme only (`forcedTheme="light"`), so `dark:` variants never apply.
+
+### Blog
+
+`content/*.mdx` is compiled by content-collections (`content-collections.ts` defines the frontmatter schema), and the filename is the slug. MDX element overrides are in `src/mdx-components.tsx`. `withContentCollections` must stay the outermost wrapper in `next.config.mjs`.

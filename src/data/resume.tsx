@@ -95,7 +95,7 @@ export const DATA = {
       },
       Scholar: {
         name: "Google Scholar",
-        url: "https://scholar.google.com/citations?user=anoushkritgoel",
+        url: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
         icon: Icons.globe,
         navbar: true,
       },
@@ -252,7 +252,7 @@ export const DATA = {
       year: "2026",
       dates: "ISBI 2026",
       arxivUrl: "https://arxiv.org/abs/2601.13935",
-      scholarUrl: "https://scholar.google.com/citations?user=anoushkritgoel",
+      scholarUrl: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
       active: true,
       description:
         "White Matter Tract Segmentation is imperative for studying brain structural connectivity, neurological disorders and neurosurgery. This task remains complex, as tracts differ among themselves, across subjects and conditions, yet have similar 3D structure across hemispheres and subjects. To address these challenges, we propose TrackletGPT, a language-like GPT framework which reintroduces sequential information in tokens using tracklets. TrackletGPT generalises seamlessly across datasets, is fully automatic, and encodes granular sub-streamline segments, Tracklets, scaling and refining GPT models in Tractography Segmentation. Based on our experiments, TrackletGPT outperforms state-of-the-art methods on average DICE, Overlap and Overreach scores on TractoInferno and HCP datasets, even on inter-dataset experiments.",
@@ -289,7 +289,7 @@ export const DATA = {
         },
         {
           type: "Scholar",
-          href: "https://scholar.google.com/citations?user=anoushkritgoel",
+          href: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
           icon: <Icons.globe className="h-4 w-4" />,
         },
       ],
@@ -304,7 +304,7 @@ export const DATA = {
       year: "2026",
       dates: "ISBI 2026",
       arxivUrl: "https://arxiv.org/abs/2601.13897",
-      scholarUrl: "https://scholar.google.com/citations?user=anoushkritgoel",
+      scholarUrl: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
       active: true,
       description:
         "Tractography plays a pivotal role in the non-invasive reconstruction of white matter fiber pathways, providing vital information on brain connectivity and supporting precise neurosurgical planning. Although traditional methods relied mainly on classical deterministic and probabilistic approaches, recent progress has benefited from supervised deep learning (DL) and deep reinforcement learning (DRL) to improve tract reconstruction. A persistent challenge in tractography is accurately reconstructing white matter tracts while minimizing spurious connections. To address this, we propose TractRLFusion, a novel GPT-based policy fusion framework that integrates multiple RL policies through a data-driven fusion strategy. Our method employs a two-stage training data selection process for effective policy fusion, followed by a multi-critic fine-tuning phase to enhance robustness and generalization. Experiments on HCP, ISMRM, and TractoInferno datasets demonstrate that TractRLFusion outperforms individual RL policies as well as state-of-the-art classical and DRL methods in accuracy and anatomical reliability.",
@@ -331,7 +331,7 @@ export const DATA = {
         },
         {
           type: "Scholar",
-          href: "https://scholar.google.com/citations?user=anoushkritgoel",
+          href: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
           icon: <Icons.globe className="h-4 w-4" />,
         },
       ],
@@ -345,7 +345,7 @@ export const DATA = {
       venue: "IEEE International Symposium on Biomedical Imaging (ISBI)",
       year: "2025",
       dates: "ISBI 2025",
-      scholarUrl: "https://scholar.google.com/citations?user=anoushkritgoel",
+      scholarUrl: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
       active: true,
       description:
         "White matter bundle segmentation is crucial for studying brain structural connectivity, neurosurgical planning, and neurological disorders. White Matter Segmentation remains challenging due to structural similarity in streamlines, subject variability, symmetry in 2 hemispheres, etc. To address these challenges, we propose TractoGPT, a GPT-based architecture trained on streamline, cluster, and fusion data representations separately. TractoGPT is a fully-automatic method that generalizes across datasets and retains shape information of the white matter bundles. Experiments also show that TractoGPT outperforms state-of-the-art methods on average DICE, Overlap and Overreach scores. We use TractoInferno and 105HCP datasets and validate generalization across dataset.",
@@ -382,7 +382,7 @@ export const DATA = {
         },
         {
           type: "Scholar",
-          href: "https://scholar.google.com/citations?user=anoushkritgoel",
+          href: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
           icon: <Icons.globe className="h-4 w-4" />,
         },
       ],
@@ -397,7 +397,7 @@ export const DATA = {
       year: "2024",
       dates: "ICPR 2024",
       arxivUrl: "https://arxiv.org/abs/2411.08187",
-      scholarUrl: "https://scholar.google.com/citations?user=anoushkritgoel",
+      scholarUrl: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
       active: true,
       description:
         "White matter tract segmentation is crucial for studying brain structural connectivity and neurosurgical planning. However, segmentation remains challenging due to issues like class imbalance between major and minor tracts, structural similarity, subject variability, symmetric streamlines between hemispheres etc. To address these challenges, we propose TractoEmbed, a modular multi-level embedding framework, that encodes localized representations through learning tasks in respective encoders. In this paper, TractoEmbed introduces a novel hierarchical streamline data representation that captures maximum spatial information at each level i.e. individual streamlines, clusters, and patches. Experiments show that TractoEmbed outperforms state-of-the-art methods in white matter tract segmentation across different datasets, and spanning various age groups. The modular framework directly allows the integration of additional embeddings in future works.",
@@ -436,7 +436,7 @@ export const DATA = {
         },
         {
           type: "Scholar",
-          href: "https://scholar.google.com/citations?user=anoushkritgoel",
+          href: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
           icon: <Icons.globe className="h-4 w-4" />,
         },
       ],
@@ -451,7 +451,7 @@ export const DATA = {
       year: "2024",
       dates: "ICPR 2024",
       arxivUrl: "https://arxiv.org/abs/2411.05757",
-      scholarUrl: "https://scholar.google.com/citations?user=anoushkritgoel",
+      scholarUrl: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
       active: true,
       description:
         "Fiber tractography is a cornerstone of neuroimaging, enabling the detailed mapping of the brain's white matter pathways through diffusion MRI. This is crucial for understanding brain connectivity and function, making it a valuable tool in neurological applications. Despite its importance, tractography faces challenges due to its complexity and susceptibility to false positives, misrepresenting vital pathways. To address these issues, recent strategies have shifted towards deep learning, utilizing supervised learning, which depends on precise ground truth, or reinforcement learning, which operates without it. In this work, we propose Tract-RLFormer, a network utilizing both supervised and reinforcement learning, in a two-stage policy refinement process that markedly improves the accuracy and generalizability across various data-sets. By employing a tract-specific approach, our network directly delineates the tracts of interest, bypassing the traditional segmentation process. Through rigorous validation on datasets such as TractoInferno, HCP, and ISMRM-2015, our methodology demonstrates a leap forward in tractography, showcasing its ability to accurately map the brain's white matter tracts.",
@@ -485,7 +485,7 @@ export const DATA = {
         },
         {
           type: "Scholar",
-          href: "https://scholar.google.com/citations?user=anoushkritgoel",
+          href: "https://scholar.google.com/citations?user=OYQs0O0AAAAJ",
           icon: <Icons.globe className="h-4 w-4" />,
         },
       ],
